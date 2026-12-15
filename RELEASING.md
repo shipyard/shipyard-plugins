@@ -85,6 +85,22 @@ account here, by GitHub handle, not by email or credential.
    `hosted/` because the Agent Plugins schema allows no extra keys on an MCP server and Kiro imports `hosted/` as it
    is. CI builds the ZIP on every PR, so a broken overlay fails there. Editing `openai/` alone needs no version bump
    (no client installs it), but OpenAI only sees the change when someone uploads a new ZIP.
+
+   OpenAI's reviewers test in ChatGPT and Codex, and both send them through Shipyard's sign-in page. They need a
+   ready-made account with a username and password: OpenAI's docs allow no MFA, email or SMS codes, magic links or
+   private-network access, and no API keys or fixed tokens for a public server. A GitHub account fails on 2FA and
+   new-device codes, so the reviewer account signs in with the email and password form under the GitHub button
+   (shipyardbuild/shipyard#4313). It needs no GitHub account of its own: repos are read through the demo org's
+   Shipyard GitHub App. Keep it ready before each submission:
+
+   - A dedicated account (not a person's) with a Shipyard password, in a demo org with `react-flask-starter`, the
+     GitHub App installed, a running main environment and one failed build, so every test case in
+     `openai/review.json` has something to find. Nothing in the app sets a password, so an admin sets it once from a
+     Flask shell.
+   - Its credentials and sign-in instructions go in the portal (Review information, Review details), never in the
+     ZIP or this repo: the ZIP rejects `test_credentials` and `reviewer_instructions`.
+   - Before submitting, sign in from a fresh browser session outside the company network, and check the password
+     hasn't expired. Rotate it or disable the account after the review.
 6. Smoke-test from each listing in a clean profile: install, ask "list my Shipyard environments", check that a
    destructive tool asks first, then uninstall.
 
