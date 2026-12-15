@@ -1,0 +1,50 @@
+{
+  "test_cases": {
+    "positive": [
+      {
+        "description": "List the user's preview environments",
+        "prompt": "Show me my Shipyard environments and which ones are running.",
+        "tools_triggered": "get_environments",
+        "expected_behavior": "Lists the environments in the organization chosen at sign-in, with each one's app, branch and state (running, building, stopped or failed). It never shows a bypass token."
+      },
+      {
+        "description": "Check one environment's status and URL",
+        "prompt": "Is the preview environment for the main branch of my react-flask-starter app up? Give me its URL.",
+        "tools_triggered": "get_environments, get_environment",
+        "expected_behavior": "Finds the environment for that app and branch, says whether it is ready, and gives its preview URL. It never shows the bypass token."
+      },
+      {
+        "description": "Explain why the latest build failed",
+        "prompt": "Why did the last build of my react-flask-starter environment fail?",
+        "tools_triggered": "get_environments, get_build_history, get_failure_details",
+        "expected_behavior": "Finds the most recent failed build and explains the failing phase, the reason and the services involved, and says whether a rebuild is likely to help or the code needs a fix."
+      },
+      {
+        "description": "Read a build's logs",
+        "prompt": "Show me the build logs from my react-flask-starter environment's last build.",
+        "tools_triggered": "get_environments, get_build_history, get_build_logs",
+        "expected_behavior": "Fetches the stored logs of that build and summarizes the relevant part, quoting the error lines when the build failed."
+      },
+      {
+        "description": "Preview putting a GitHub repo on Shipyard, without creating anything",
+        "prompt": "What would Shipyard set up for the main branch of github.com/shipyard/react-flask-starter? Don't create anything yet.",
+        "tools_triggered": "plan_application",
+        "expected_behavior": "Shows the plan: the services and routes Shipyard found in the repo's Docker Compose file and the app it would create. It asks the user to confirm before creating anything and does not call create_application."
+      }
+    ],
+    "negative": [
+      {
+        "description": "General knowledge question that needs no Shipyard data",
+        "prompt": "What is a Docker Compose file and why would I use one?"
+      },
+      {
+        "description": "Deploying to a platform Shipyard doesn't manage",
+        "prompt": "Deploy my Node.js app to AWS Lambda."
+      },
+      {
+        "description": "Unrelated request",
+        "prompt": "Write a short poem about autumn."
+      }
+    ]
+  }
+}

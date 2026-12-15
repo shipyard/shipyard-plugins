@@ -72,6 +72,19 @@ account here, by GitHub handle, not by email or credential.
    in `plugin.json`, from `shipyard-hosted` to `shipyard`, to match the folder: the CLI plugin holds `shipyard` in this
    marketplace. Its README entry changes only if the description does. Otherwise the two copies stay identical: a fix
    asked for in Kiro's review lands here first, as a new release, then in the PR. Kiro's team decides when it merges.
+
+   For OpenAI's plugin directory, build the ZIP from the release tag and upload it in the portal:
+
+   ```bash
+   git checkout shipyard-hosted-vX.Y.Z
+   python3 .github/scripts/build_openai_zip.py   # writes dist/shipyard-hosted-openai-X.Y.Z.zip
+   ```
+
+   The ZIP is `hosted/` without the Claude-only files, plus two things only OpenAI reads, kept in `openai/`:
+   `auth.json` (the OAuth block on the MCP server) and `review.json` (the reviewers' test cases). They stay out of
+   `hosted/` because the Agent Plugins schema allows no extra keys on an MCP server and Kiro imports `hosted/` as it
+   is. CI builds the ZIP on every PR, so a broken overlay fails there. Editing `openai/` alone needs no version bump
+   (no client installs it), but OpenAI only sees the change when someone uploads a new ZIP.
 6. Smoke-test from each listing in a clean profile: install, ask "list my Shipyard environments", check that a
    destructive tool asks first, then uninstall.
 
