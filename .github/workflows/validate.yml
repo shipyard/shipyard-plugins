@@ -46,11 +46,6 @@ jobs:
       - name: Repo checks
         run: python .github/scripts/check_plugin.py
 
-      # hosted/ plus openai/auth.json and openai/review.json, merged and
-      # checked the way OpenAI's portal needs them. See the script.
-      - name: OpenAI plugin ZIP
-        run: python .github/scripts/build_openai_zip.py --out "$RUNNER_TEMP/shipyard-hosted-openai.zip"
-
       # The hosted skill's git script against fixture repos: secret pattern,
       # literal paths, merge commits, other remotes, push URLs. See the script.
       - name: Hosted skill git script

@@ -72,37 +72,6 @@ account here, by GitHub handle, not by email or credential.
    in `plugin.json`, from `shipyard-hosted` to `shipyard`, to match the folder: the CLI plugin holds `shipyard` in this
    marketplace. Its README entry changes only if the description does. Otherwise the two copies stay identical: a fix
    asked for in Kiro's review lands here first, as a new release, then in the PR. Kiro's team decides when it merges.
-
-   For OpenAI's plugin directory, build the ZIP from the release tag and upload it in the portal:
-
-   ```bash
-   git checkout shipyard-hosted-vX.Y.Z
-   python3 .github/scripts/build_openai_zip.py   # writes dist/shipyard-hosted-openai-X.Y.Z.zip
-   ```
-
-   The ZIP is `hosted/` without the Claude-only files, plus two things only OpenAI reads, kept in `openai/`:
-   `auth.json` (the OAuth block on the MCP server) and `review.json` (the reviewers' test cases). They stay out of
-   `hosted/` because the Agent Plugins schema allows no extra keys on an MCP server and Kiro imports `hosted/` as it
-   is. CI builds the ZIP on every PR, so a broken overlay fails there. Editing `openai/` alone needs no version bump
-   (no client installs it), but OpenAI only sees the change when someone uploads a new ZIP.
-
-   OpenAI's reviewers test in ChatGPT and Codex, and both send them through Shipyard's sign-in page. They need a
-   ready-made account with a username and password: OpenAI's docs allow no MFA, email or SMS codes, magic links or
-   private-network access, and no API keys or fixed tokens for a public server. A GitHub account fails on 2FA and
-   new-device codes, so the reviewer account signs in with a password instead (shipyardbuild/shipyard#4313). The
-   form is hidden behind **Other sign-in options** under the GitHub button, and only accounts an operator flags can
-   use it. The sign-in ends once consent is answered. The account needs no GitHub account of its own: repos are read
-   through the demo org's Shipyard GitHub App. Keep it ready before each submission:
-
-   - A dedicated account (not a person's) in a demo org with `react-flask-starter`, the GitHub App installed, a
-     running main environment and one failed build, so every test case in `openai/review.json` has something to find.
-     Nothing in the app sets a password or the flag, so an admin sets both once from a Flask shell:
-     `set_password(...)` and `password_login_allowed = True`.
-   - Its credentials and sign-in instructions go in the portal (Review information, Review details), never in the
-     ZIP or this repo: the ZIP rejects `test_credentials` and `reviewer_instructions`. The instructions say: on the
-     Shipyard page, click **Other sign-in options**, then sign in with the email and password above.
-   - Before submitting, sign in from a fresh browser session outside the company network, and check the password
-     hasn't expired. Rotate it or disable the account after the review.
 6. Smoke-test from each listing in a clean profile: install, ask "list my Shipyard environments", check that a
    destructive tool asks first, then uninstall.
 
