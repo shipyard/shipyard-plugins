@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shipyard-hosted",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Put your repo on Shipyard and check its preview environments from your coding agent, with nothing to install: sign in with Shipyard, pick an organization, and the agent writes a Docker Compose file if your repo has none.",
   "author": { "name": "StackGen", "url": "https://stackgen.com", "email": "support@shipyard.build" },
   "homepage": "https://shipyard.build",
@@ -11,7 +11,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Agentic Testing in Ephemeral Environments",
+        "displayName": "Agentic Testing by Shipyard",
         "shortDescription": "Branch preview environments",
         "longDescription": "Put your GitHub repo on Shipyard and check its preview environments from your agent, with nothing to install. Sign in with Shipyard, and the agent adds the repo as an app, writes a Docker Compose file if the repo has none, and gives you a live preview environment for each branch. It asks before it commits, pushes or changes an app, and never commits .env files, keys or Terraform state. You can also check that a push deployed, read build logs and find out why a build failed.",
         "developerName": "StackGen",
